@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Moroccan Sweets Gallery</title>
+  <meta name="description" content="A simple, responsive 8-image gallery of Moroccan sweets with captions and a lightbox." />
+  <meta name="color-scheme" content="light" />
+  <style>
+    :root {
+      --bg: #f8f5f0;       /* sand */
+      --ink: #2a2a2a;      /* dark text */
+      --brand: #a0522d;    /* terracotta */
+      --brand-2: #e6c395;  /* honey */
+      --card: #ffffff;     /* cards */
+      --shadow: 0 8px 18px rgba(0,0,0,.12);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(60rem 60rem at 10% -20%, #fff7ec, var(--bg));
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    header {
+      padding: 40px 20px 10px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.8rem, 2.5vw + 1rem, 3rem);
+      letter-spacing: .5px;
+    }
+    header p {
+      margin: 0;
+      color: #444;
+      font-style: italic;
+    }
+
+    .wrapper { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+    /* Fancy banner bar */
+    .tagline {
+      margin: 18px auto 6px;
+      width: min(760px, 92%);
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      font-size: .95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    figure.card {
+      position: relative;
+      margin: 0;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transform: translateZ(0);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    figure.card:focus-within,
+    figure.card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0,0,0,.16); }
+
+    .card img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      inline-size: 100%;
+      aspect-ratio: 4 / 3;
+    }
+
+    .caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 10px 12px;
+      color: #fff;
+      background: linear-gradient( to top, rgba(0,0,0,.55), rgba(0,0,0,.0) 60% );
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+    .caption .name { font-weight: 700; }
+    .caption .tag { font-size: .8rem; opacity: .9; }
+
+    /* Lightbox using <dialog> */
+    dialog#lightbox {
+      border: none;
+      padding: 0;
+      border-radius: 14px;
+      box-shadow: 0 28px 60px rgba(0,0,0,.35);
+      max-width: min(92vw, 1040px);
+      background: #000;
+      color: #fff;
+    }
+    dialog#lightbox::backdrop { background: rgba(0,0,0,.6); }
+    .lb-wrap { position: relative; }
+    .lb-img { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; }
+    .lb-close {
+      position: absolute; top: 8px; right: 8px;
+      border: none; background: rgba(0,0,0,.55); color: #fff;
+      padding: 8px 10px; border-radius: 999px; cursor: pointer;
+      font-size: 14px; backdrop-filter: blur(4px);
+    }
+    .lb-caption { padding: 10px 12px 12px; font-size: .95rem; color: #eee; }
+
+    footer {
+      text-align: center;
+      color: #555;
+      padding: 24px 16px 40px;
+    }
+
+    /* Small helper if images fail */
+    .fallback {
+      display: grid; place-items: center; background: #f1e6d6; color: #6b3f26;
+      font-weight: 600; font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="wrapper">
+    <h1>🍬 Moroccan Sweets</h1>
+    <p>Traditional flavors of Morocco in every bite</p>
+    <div class="tagline" role="note">Tip: Click any photo to view it larger.</div>
+  </header>
+
+  <main class="wrapper">
+    <section class="grid" aria-label="Gallery of Moroccan sweets">
+      <!-- Use placeholder images that work immediately. Replace the src URLs with your own later. -->
+      <figure class="card">
+        <img loading="lazy" src="chbakia.jpg.jpg" alt="Chebakia (sesame & honey cookies)" />
+        <figcaption class="caption"><span class="name">Chebakia</span><span class="tag">Sesame & Honey</span></figcaption>
+      </figure>
+      <figure class="card">
+        <img loading="lazy" src="kaab lghzale.jpg" alt="Kaab el Ghazal (gazelle horns)" />
+        <figcaption class="caption"><span class="name">Kaab el Ghazal</span><span class="tag">Almond Paste</span></figcaption>
+      </figure>
+      <figure class="card">
+        <img loading="lazy" src="ghriba.jpg.jpg" alt="Ghriba (crumbly cookies)" />
+        <figcaption class="caption"><span class="name">Ghriba</span><span class="tag">Crumbly Cookie</span></figcaption>
+      </figure>
+      <figure class="card">
+        <img loading="lazy" src="sellou.jpg" alt="Sellou (nutty sesame & almond sweet)" />
+        <figcaption class="caption"><span class="name">Sellou</span><span class="tag">Toasted Flour</span></figcaption>
+      </figure>
+      <figure class="card">
+        <img loading="lazy" src="mhancha.jpg" alt="Mhancha (almond snake pastry)" />
+        <figcaption class="caption"><span class="name">Mhancha</span><span class="tag">Coiled Pastry</span></figcaption>
+      </figure>
+      <figure class="card">
+        <img loading="lazy" src="briouate.jpg" alt="Briouat aux amandes (almond triangles)" />
+        <figcaption class="caption"><span class="name">Briouat</span><span class="tag">Almond Triangles</span></figcaption>
+      </figure>
+      <figure class="card">
+        <img loading="lazy" src="fekas.jpg" alt="Fekkas (Moroccan biscotti)" />
+        <figcaption class="caption"><span class="name">Fekkas</span><span class="tag">Biscotti</span></figcaption>
+      </figure>
+      
+    </section>
+    <div class="contact">
+        <h3  > contact me : </h3>
+        <a href="https://wa.link/jczuz0">Whatssap</a> 
+        <br>
+        <a href="">Facebook</a>
+    </div>
+  </main>
+
+  <dialog id="lightbox" aria-label="Image viewer">
+    <div class="lb-wrap">
+      <img class="lb-img" alt="" />
+      <button class="lb-close" aria-label="Close" title="Close">✕</button>
+      <div class="lb-caption"></div>
+    </div>
+  </dialog>
+
+  <footer>
+    © 2025 Moroccan Sweets — Made with ❤ in Morocco
+  </footer>
+
+  <script>
+    // Simple, dependency-free lightbox
+    (function(){
+      const dlg = document.getElementById('lightbox');
+      const lbImg = dlg.querySelector('.lb-img');
+      const lbCap = dlg.querySelector('.lb-caption');
+      const closeBtn = dlg.querySelector('.lb-close');
+
+      document.querySelectorAll('.grid .card img').forEach(img => {
+        img.addEventListener('click', () => {
+          lbImg.src = img.currentSrc || img.src;
+          lbImg.alt = img.alt || '';
+          lbCap.textContent = img.alt || '';
+          if (typeof dlg.showModal === 'function') dlg.showModal();
+          else dlg.setAttribute('open', '');
+        });
+      });
+
+      function close() {
+        if (typeof dlg.close === 'function') dlg.close();
+        else dlg.removeAttribute('open');
+        lbImg.removeAttribute('src');
+      }
+
+      closeBtn.addEventListener('click', close);
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && dlg.open) close(); });
+    })();
+  </script>
+
+  <noscript>
+    <div class="wrapper" style="margin-top:1rem;color:#8a4b2e">Enable JavaScript for the image viewer (lightbox). The gallery still works without it.</div>
+  </noscript>
+</body>
+</html>
